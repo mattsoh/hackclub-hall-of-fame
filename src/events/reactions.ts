@@ -10,7 +10,7 @@
 import type { App } from "@slack/bolt";
 import type { WebClient } from "@slack/web-api";
 import * as db from "../db";
-import { CHANNELS, RULES } from "../config";
+import { CHANNELS, REACTION, RULES } from "../config";
 import { log } from "../log";
 import { liveStars, permalinkOf } from "../slack";
 import { deleteAnnouncement, postAnnouncement, qualifies, updateAnnouncement } from "../policy";
@@ -28,7 +28,7 @@ interface StarEvent {
 // arbitrary row. The shape is described inline rather than imported from Bolt,
 // whose exported name for it has changed between minor versions.
 function starTarget(event: { reaction: string; item: unknown }): StarEvent | undefined {
-  if (event.reaction !== "star") return undefined;
+  if (event.reaction !== REACTION) return undefined;
   const item = event.item as { type?: string; channel?: string; ts?: string } | undefined;
   if (item?.type !== "message") return undefined;
   if (!item.channel || !item.ts) return undefined;

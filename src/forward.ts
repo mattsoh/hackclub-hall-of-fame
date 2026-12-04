@@ -12,7 +12,7 @@
 // a log line; the announcement it describes has already happened.
 
 import type { WebClient } from "@slack/web-api";
-import { CHANNELS, FORWARD } from "./config";
+import { CHANNELS, FORWARD, REACTION } from "./config";
 import { log } from "./log";
 import { channelInfo, fetchMessage, messageContent } from "./slack";
 
@@ -81,7 +81,7 @@ export async function forwardAnnouncement(
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `:star: *${stars}* — announced in <#${CHANNELS.hallOfFame}>\n${body}` },
+          text: { type: "mrkdwn", text: `:${REACTION}: *${stars}* — announced in <#${CHANNELS.hallOfFame}>\n${body}` },
         },
       ],
     });

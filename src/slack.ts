@@ -3,7 +3,7 @@
 // message; what to *do* with the resulting number is in policy.ts.
 
 import type { WebClient } from "@slack/web-api";
-import { SCAN, TIMING } from "./config";
+import { REACTION, SCAN, TIMING } from "./config";
 
 export function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -54,10 +54,11 @@ export async function permalinkFor(client: WebClient, channel: string, ts: strin
 // The one announcement format. Matched by ANNOUNCEMENT_STARS when reading the
 // channel back, so the writer and the reader can't drift apart.
 export function announcementText(stars: number, permalink: string): string {
-  return `⭐ *${stars}*\n${permalink}`;
+  return `:${REACTION}: *${stars}*\n${permalink}`;
 }
 
-export const ANNOUNCEMENT_STARS = /^(?:⭐|:star:) \*(\d+)\*/;
+// Still accepts the old ⭐ format so existing announcements are recognised.
+export const ANNOUNCEMENT_STARS = new RegExp(`^(?:⭐|:star:|:${REACTION}:) \\*(\\d+)\\*`);
 
 // A message's author starring their own post must not help it qualify. The
 // reaction handlers already ignore the author's own event, but that only stops
@@ -73,7 +74,7 @@ export const ANNOUNCEMENT_STARS = /^(?:⭐|:star:) \*(\d+)\*/;
 // never subtracts a star that wasn't there.
 export function starCount(message: Record<string, any> | undefined): number {
   const reactions = message?.reactions as Array<Record<string, any>> | undefined;
-  const star = reactions?.find((r) => r.name === "star");
+  const star = reactions?.find((r) => r.name === REACTION);
   if (!star) return 0;
   const author = message?.user as string | undefined;
   const authorStarred = Boolean(author && Array.isArray(star.users) && star.users.includes(author));
@@ -82,7 +83,7 @@ export function starCount(message: Record<string, any> | undefined): number {
 
 export function hasStar(message: Record<string, any> | undefined): boolean {
   const reactions = message?.reactions as Array<Record<string, any>> | undefined;
-  return Boolean(reactions?.some((r) => r.name === "star"));
+  return Boolean(reactions?.some((r) => r.name === REACTION));
 }
 
 // Broadcast mentions have to be defused before any user-authored text is

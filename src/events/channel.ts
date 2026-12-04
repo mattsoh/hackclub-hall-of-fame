@@ -1,11 +1,11 @@
 // Joins new public channels and offers an opt-out.
 
 import type { App } from "@slack/bolt";
-import { CHANNELS, RULES } from "../config";
+import { CHANNELS, REACTION, RULES } from "../config";
 import { log } from "../log";
 
 const INTRO =
-  `Hey! I'm Ninja Ten Thousand, and I keep an eye out for messages (${RULES.starThreshold}+ :star: reactions) ` +
+  `Hey! I'm Ninja Ten Thousand, and I keep an eye out for messages (${RULES.starThreshold}+ :${REACTION}: reactions) ` +
   `worthy of the <#${CHANNELS.hallOfFame}>! If you'd like to opt out and remove me from the channel, just press ` +
   "the button. You can add me back at any time!";
 

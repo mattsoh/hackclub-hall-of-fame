@@ -24,8 +24,11 @@ export const ADMIN_USER = "U07DPHQCCCS";
 // B028V7JBD5H (2021-2024) and B06LLPAFP09 (2024-present) are legitimately us.
 export const BOT_NAME = "Hall of Fame";
 
+// The Slack reaction (emoji name, no colons) that counts toward the hall.
+export const REACTION = "real-chess-brilliant";
+
 export const RULES = {
-  // Stars needed to reach #hall-of-fame. The author's own star never counts
+  // Reactions needed to reach #hall-of-fame. The author's own star never counts
   // toward this — see starCount() in policy.ts.
   starThreshold: 7,
 
